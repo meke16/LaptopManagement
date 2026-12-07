@@ -1,0 +1,26 @@
+# Always serve the site over HTTPS. InfinityFree terminates TLS at a proxy, so
+# %{HTTPS} is "off" there even on secure requests; X-Forwarded-Proto tells the truth.
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Don't list directory contents (e.g. uploads/ with student photos).
+Options -Indexes
+
+# Never serve the SQLite database, Markdown or dotfiles.
+<FilesMatch "(\.(sqlite|sqlite3|db|md|log)|^\..*)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

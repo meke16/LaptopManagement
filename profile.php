@@ -63,11 +63,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Profile - HU PC Checkup</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Edit profile – PC Management System (student project demo)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
 </head>
 <body class="bg-dark">
-    <main class="container min-vh-100 d-flex align-items-center justify-content-center">
+    <?php include __DIR__ . '/demo_notice.php'; ?>
+    <main class="container py-5 d-flex align-items-center justify-content-center" style="min-height: 90vh;">
         <div class="card shadow p-4" style="max-width: 500px; width: 100%;">
             <h1 class="h3 mb-4">Edit Profile</h1>
             <?php if ($error): ?><div class="alert alert-danger"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></div><?php endif; ?>

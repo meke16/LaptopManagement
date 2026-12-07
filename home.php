@@ -6,33 +6,41 @@ $current_year = date('Y');
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PC Checkup System - Haramaya University</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <title>PC Management System – Student Project Demo by Cherinet Habtamu</title>
+    <meta name="description" content="Portfolio demo of a laptop gate-check system built by Cherinet Habtamu for Haramaya University campus gates. Not an official university website.">
+    <meta name="author" content="Cherinet Habtamu">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" integrity="sha384-l4UPAMHGzl7zwogLW4nOwaU2XTk6oiM1jhCRQstZEndoIiA2I5bg6fST3wzBSRBD" crossorigin="anonymous">
     <link rel="stylesheet" href="home.css">
 </head>
 <body>
-    <!-- Navigation Header -->
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" style="background: rgba(44, 62, 80, 0.95); backdrop-filter: blur(10px);">
-        <div class="container">
-            <a class="navbar-brand" href="#">
-                <i class="bi bi-pc-display-horizontal me-2"></i>
-                <strong>HU PC Checkup</strong>
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-        </div>
-    </nav>
+    <!-- Demo notice + navigation, pinned to the top together -->
+    <div class="fixed-top">
+        <?php include __DIR__ . '/demo_notice.php'; ?>
+        <nav class="navbar navbar-dark" style="background: rgba(44, 62, 80, 0.95); backdrop-filter: blur(10px);">
+            <div class="container">
+                <a class="navbar-brand" href="home.php">
+                    <i class="bi bi-pc-display-horizontal me-2"></i>
+                    <strong>PC Management System</strong>
+                </a>
+                <a class="btn btn-outline-light btn-sm" href="login.php">
+                    <i class="bi bi-box-arrow-in-right me-1"></i> Try the demo
+                </a>
+            </div>
+        </nav>
+    </div>
 
     <!-- Hero Section -->
     <section class="hero-section">
         <div class="container">
             <div class="hero-content">
-                <h1 class="hero-title">PC Checkup System</h1>
-                <p class="hero-subtitle">Haramaya University - Computer Management Solution</p>
-                <p class="lead mb-4">Streamlining computer inventory management and maintenance tracking for academic excellence</p>
-                
+                <h1 class="hero-title">PC Management System</h1>
+                <p class="hero-subtitle">Laptop gate checks for Haramaya University campuses</p>
+                <p class="lead mb-4">A student project that replaces paper laptop checks at campus gates: security officers register and verify student laptops on entry and exit, across every campus branch.</p>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                    <a class="btn btn-primary btn-lg" href="login.php">Try the demo</a>
+                    <a class="btn btn-outline-light btn-lg" href="https://cherinet.me" rel="author">About the developer</a>
+                </div>
             </div>
         </div>
     </section>
@@ -170,28 +178,26 @@ $current_year = date('Y');
         <div class="container">
             <div class="footer-content">
                 <div class="footer-logo">
-                    <h3 class="text-gradient">Haramaya University</h3>
-                    <p>Excellence in Education, Research, and Community Service</p>
-                    <p><small>PC Checkup Management System</small></p>
+                    <h3 class="text-gradient">PC Management System</h3>
+                    <p>A laptop gate-check system built as a student project for Haramaya University's campus gates.</p>
+                    <p><small>Portfolio demo &middot; not operated by or affiliated with Haramaya University</small></p>
                 </div>
-                
+
                 <div class="footer-contact">
-                    <h4>Contact Info</h4>
-                    <p><i class="bi bi-geo-alt-fill"></i> Harar, Ethiopia</p>
-                    <p><i class="bi bi-telephone-fill"></i> +251 (0)25 553 0333</p>
-                    <p><i class="bi bi-envelope-fill"></i> info@haramaya.edu.et</p>
-                    <p><i class="bi bi-globe"></i> www.haramaya.edu.et</p>
+                    <h4>About this demo</h4>
+                    <p><i class="bi bi-person-fill"></i> <span>Built by <a class="link-light" href="https://cherinet.me" rel="author">Cherinet Habtamu</a></span></p>
+                    <p><i class="bi bi-github"></i> <a class="link-light" href="https://github.com/meke16/LaptopManagement">Source code on GitHub</a></p>
+                    <p><i class="bi bi-code-slash"></i> PHP, SQLite, jQuery, Bootstrap</p>
                 </div>
             </div>
-            
+
             <div class="footer-bottom">
-                <p>&copy; <?php echo date('Y'); ?> Haramaya University - PC Checkup System. All rights reserved.</p>
-                <p class="mt-1">Developed with <i class="bi bi-heart-fill text-danger"></i> for Academic Excellence</p>
+                <p>&copy; <?php echo date('Y'); ?> Cherinet Habtamu &middot; PC Management System (portfolio demo)</p>
             </div>
         </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" crossorigin="anonymous"></script>
     <script>
         // Scroll animations
         function checkScroll() {

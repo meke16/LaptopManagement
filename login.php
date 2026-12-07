@@ -32,24 +32,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - HU PC Checkup</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Demo sign-in – PC Management System (student project)</title>
+    <meta name="description" content="Sign-in for the portfolio demo of the PC Management System, a student project by Cherinet Habtamu. Not an official Haramaya University service.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
 </head>
 <body class="bg-dark">
-    <main class="container min-vh-100 d-flex align-items-center justify-content-center">
-        <div class="card shadow p-4" style="max-width: 430px; width: 100%;">
-            <h1 class="h3 mb-4 text-center">HU PC Checkup Login</h1>
+    <?php include __DIR__ . '/demo_notice.php'; ?>
+    <main class="container py-5 d-flex align-items-center justify-content-center" style="min-height: 90vh;">
+        <div class="card shadow p-4" style="max-width: 460px; width: 100%;">
+            <h1 class="h4 mb-1 text-center">PC Management System</h1>
+            <p class="text-center text-muted mb-4">Sign in to the demo of the gate-staff dashboard</p>
+            <p class="small text-muted">
+                This is the staff view of a laptop gate-check system I built as a student project.
+                Accounts are created by the system administrator; there is no public sign-up.
+            </p>
             <?php if ($error): ?>
                 <div class="alert alert-danger"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></div>
             <?php endif; ?>
-            <form method="post" autocomplete="off">
-                <label class="form-label" for="username">Username</label>
-                <input class="form-control mb-3" id="username" name="username" type="text" required autofocus>
-                <label class="form-label" for="password">Password</label>
-                <input class="form-control mb-4" id="password" name="password" type="password" required>
-                <button class="btn btn-primary w-100" type="submit">Log in</button>
+            <form method="post">
+                <label class="form-label" for="username">Demo username</label>
+                <input class="form-control mb-3" id="username" name="username" type="text" autocomplete="username" required autofocus>
+                <label class="form-label" for="password">Demo password</label>
+                <input class="form-control mb-4" id="password" name="password" type="password" autocomplete="current-password" required>
+                <button class="btn btn-primary w-100" type="submit">Sign in to demo</button>
             </form>
-            <a class="btn btn-link mt-2" href="home.php">Back to home</a>
+            <div class="d-flex justify-content-between mt-3 small">
+                <a href="home.php">About this project</a>
+                <a href="https://cherinet.me" rel="author">Developer: Cherinet Habtamu</a>
+            </div>
         </div>
     </main>
 </body>

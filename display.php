@@ -305,20 +305,19 @@ $department = array(
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PC Checkup System - Haramaya University</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Font Awesome CDN -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <title>Laptop records – PC Management System (student project demo)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" integrity="sha384-l4UPAMHGzl7zwogLW4nOwaU2XTk6oiM1jhCRQstZEndoIiA2I5bg6fST3wzBSRBD" crossorigin="anonymous">
     <link rel="stylesheet" href="style.css?v=<?= time() ?>">
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha384-vtXRMe3mGCbOeY7l30aIg8H9p3GdeSe4IFlP6G8JMa7o7lXvnz3GFKzPxzJdPfGK" crossorigin="anonymous"></script>
 </head>
 
 <body>
+    <?php include __DIR__ . '/demo_notice.php'; ?>
 
     <header class="header text-center no-print">
-        <h1>PC Checkup System</h1>
-        <p class="lead mt-2">Haramaya University <span class="year-badge"><?= $current_year ?></span></p>
+        <h1>PC Management System</h1>
+        <p class="lead mt-2">Laptop gate-check records &middot; demo <span class="year-badge"><?= $current_year ?></span></p>
     </header>
 
     <div class="d-flex justify-content-center align-items-center flex-wrap my-3 no-print">
@@ -537,7 +536,7 @@ $department = array(
                                 </td>
                                 <td>
                                     <span class="profile-photo-container">
-                                        <i class="fas fa-user-circle profile-photo-icon" aria-hidden="true"></i>
+                                        <i class="bi bi-person-circle profile-photo-icon" aria-hidden="true"></i>
 
                                         <img src="<?= htmlspecialchars($photo) ?>"
                                             alt="<?= htmlspecialchars($name) ?>'s photo"
@@ -627,7 +626,7 @@ $department = array(
             <div id="profileContent"></div>
         </div>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" crossorigin="anonymous"></script>
     <script>
         // View student profile
         function viewProfile(id) {
@@ -823,7 +822,7 @@ $department = array(
                         <td>${name}</td>
                         <td>
                             <span class="profile-photo-container">
-                                <i class="fas fa-user-circle profile-photo-icon" aria-hidden="true"></i>
+                                <i class="bi bi-person-circle profile-photo-icon" aria-hidden="true"></i>
                                 <img src="${photo}" alt="${name}'s photo" class="profile-photo-img"
                                     onerror="this.style.display='none'; this.previousElementSibling.style.display='block';">
                             </span>

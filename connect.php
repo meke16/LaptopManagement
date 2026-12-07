@@ -127,9 +127,10 @@ try {
         WHERE username IS NULL OR username = ''"
     );
 
-    $seed = $conn->pdo()->prepare('SELECT id FROM users WHERE username = ?');
-    $seed->execute(['admin']);
-    if (!$seed->fetch()) {
+    // Seed a first account only into an empty users table. (Checking for a user named
+    // "admin" re-created admin/password every time someone renamed that account.)
+    $userCount = (int)$conn->pdo()->query('SELECT COUNT(*) FROM users')->fetchColumn();
+    if ($userCount === 0) {
         $insertUser = $conn->pdo()->prepare('INSERT INTO users (username, email, password) VALUES (?, ?, ?)');
         $insertUser->execute(['admin', 'admin@gmail.com', password_hash('password', PASSWORD_DEFAULT)]);
     }

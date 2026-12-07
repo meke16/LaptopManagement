@@ -51,12 +51,18 @@ Prerequisites
 - A PHP 7.4+ web server with the PDO SQLite extension enabled
 - PHP's built-in server, Apache, or another PHP-compatible web server
 
-The application creates the SQLite database and required tables automatically. The initial administrator account is:
+The application creates the SQLite database and required tables automatically. On a fresh database it seeds one account for local development:
 
-- Email: `admin@gmail.com`
+- Username: `admin`
 - Password: `password`
 
-Records are protected by login. After signing in, use **Edit Profile** to change the email and/or password.
+Records are protected by login. After signing in, use **Edit Profile** to change the username and password. **On any deployment that is reachable from the internet, change both before sharing the link** — the default account is public knowledge from this README.
+
+### Deploying (e.g. shared PHP hosting)
+
+- Upload `.htaccess` along with the PHP files. It forces HTTPS, disables directory listings and blocks downloads of `database.sqlite`.
+- After uploading, check that `https://<your-site>/database.sqlite` returns 403 Forbidden, not a file.
+- Every page shows a "portfolio demo, not an official Haramaya University website" notice (`demo_notice.php`). Keep it: without it the site looks like a university login page on an unrelated domain, which is what Google Safe Browsing flags as phishing.
 
 🧪 Usage
 

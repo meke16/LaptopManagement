@@ -104,8 +104,9 @@ if (isset($_POST['submit'])) {
     }
 
     // Check if ID number exists
-    $sql_check = "SELECT id FROM student WHERE idNumber = '$idNumber'";
-    $result = $conn->query($sql_check);
+    $check = $conn->pdo()->prepare('SELECT id FROM student WHERE idNumber = ?');
+    $check->execute([$idNumber]);
+    $existing = $check->fetch();
 
     // Validate inputs
     if (empty($name)) {
@@ -116,7 +117,7 @@ if (isset($_POST['submit'])) {
         $_SESSION['error'] = 'Department is required.';
     } elseif (empty($pcSerialNumber)) {
         $_SESSION['error'] = 'PC Serial Number is required.';
-    } elseif ($result->num_rows && ($is_edit == 0 || ($is_edit == 1 && $edit_id != $result->fetch_assoc()['id']))) {
+    } elseif ($existing && ($is_edit == 0 || ($is_edit == 1 && $edit_id != (int)$existing['id']))) {
         $_SESSION['error'] = 'This ID Number already exists in the system!';
     } else {
         if ($is_edit == 1 && $edit_id > 0) {
@@ -641,45 +642,46 @@ $department = array(
                         return;
                     }
 
-                    var photo = student.photo || 'assets/default-profile.jpg';
+                    var photo = escapeHtml(student.photo || 'assets/default-profile.jpg');
 
+                    // Every value comes from user input, so escape it before building HTML.
                     var profileHtml = `
                     <div class="profile-header text-center">
                         <img src="${photo}" class="profile-img mb-2" alt="Student Photo">
-                        <h3>${student.name}</h3>
+                        <h3>${escapeHtml(student.name)}</h3>
                     </div>
                     <div class="profile-details">
                         <div class="row detail-row">
                             <div class="col-md-4 detail-label">Gender:</div>
-                            <div class="col-md-8">${student.sex}</div>
+                            <div class="col-md-8">${escapeHtml(student.sex)}</div>
                         </div>
                         <div class="row detail-row">
                             <div class="col-md-4 detail-label">ID Number:</div>
-                            <div class="col-md-8">${student.idNumber}</div>
+                            <div class="col-md-8">${escapeHtml(student.idNumber)}</div>
                         </div>
                         <div class="row detail-row">
                             <div class="col-md-4 detail-label">Department:</div>
-                            <div class="col-md-8">${student.department}</div>
+                            <div class="col-md-8">${escapeHtml(student.department)}</div>
                         </div>
                         <div class="row detail-row">
                             <div class="col-md-4 detail-label">Batch:</div>
-                            <div class="col-md-8">${student.year}</div>
+                            <div class="col-md-8">${escapeHtml(student.year)}</div>
                         </div>
                         <div class="row detail-row">
                             <div class="col-md-4 detail-label">Campus:</div>
-                            <div class="col-md-8">${student.campus}</div>
+                            <div class="col-md-8">${escapeHtml(student.campus)}</div>
                         </div>
                         <div class="row detail-row">
                             <div class="col-md-4 detail-label">PC Serial Number:</div>
-                            <div class="col-md-8">${student.pcSerialNumber}</div>
+                            <div class="col-md-8">${escapeHtml(student.pcSerialNumber)}</div>
                         </div>
                         <div class="row detail-row">
                             <div class="col-md-4 detail-label">PC Model:</div>
-                            <div class="col-md-8">${student.pcModel || 'Not specified'}</div>
+                            <div class="col-md-8">${escapeHtml(student.pcModel || 'Not specified')}</div>
                         </div>
                         <div class="row detail-row">
                             <div class="col-md-4 detail-label">Contact:</div>
-                            <div class="col-md-8">${student.contact || 'Not provided'}</div>
+                            <div class="col-md-8">${escapeHtml(student.contact || 'Not provided')}</div>
                         </div>
                     </div>
                 `;
